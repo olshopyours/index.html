@@ -1,1082 +1,461 @@
-p
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Robux Store - Official Shop</title>
+<title>Robux Store</title>
 
 <style>
-:root {
-  --primary: #ec4899;
-  --dark: #18181b;
-  --muted: #71717a;
-  --border: #eeeeef;
-  --bg: #fafafa;
-  --green: #16a34a;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* HEADER */
-
-header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.navbar {
-  max-width: 1150px;
-  margin: auto;
-  padding: 17px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--primary);
-}
-
-.cart-button {
-  background: var(--dark);
-  color: white;
-  border: none;
-  padding: 11px 17px;
-  border-radius: 9px;
-  font-weight: bold;
-}
-
-.cart-button:hover {
-  background: var(--primary);
-}
-
-/* HERO */
-
-.container {
-  max-width: 1150px;
-  margin: auto;
-  padding: 25px 20px;
-}
-
-.hero {
-  background: #fce7f3;
-  border-radius: 15px;
-  padding: 35px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  overflow: hidden;
-}
-
-.hero h1 {
-  font-size: clamp(27px, 5vw, 42px);
-  margin-bottom: 12px;
-  letter-spacing: -1.5px;
-}
-
-.hero p {
-  color: #831843;
-  line-height: 1.6;
-  max-width: 450px;
-}
-
-.hero-icon {
-  font-size: 85px;
-}
-
-/* SEARCH */
-
-.search-box {
-  margin-top: 25px;
-}
-
-.search-box input {
-  width: 100%;
-  padding: 15px 18px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 10px;
-  outline: none;
-}
-
-.search-box input:focus {
-  border-color: var(--primary);
-}
-
-/* CATEGORY */
-
-.category-list {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding: 18px 0;
-}
-
-.category-btn {
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 30px;
-  padding: 10px 17px;
-  white-space: nowrap;
-}
-
-.category-btn.active {
-  background: var(--dark);
-  color: white;
-  border-color: var(--dark);
-}
-
-/* SECTION */
-
-.section-title {
-  font-size: 23px;
-  margin: 15px 0 18px;
-  letter-spacing: -.5px;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-}
-
-/* PRODUCT */
-
-.product-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: .2s;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 20px #0000000a;
-}
-
-.product-image {
-  height: 145px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fdf2f8;
-  font-size: 54px;
-}
-
-.product-info {
-  padding: 15px;
-}
-
-.product-info h3 {
-  font-size: 16px;
-  margin-bottom: 7px;
-}
-
-.product-info p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.price {
-  color: var(--primary);
-  font-size: 19px;
-  font-weight: 800;
-  margin-bottom: 13px;
-}
-
-.add-button {
-  width: 100%;
-  padding: 11px;
-  background: var(--dark);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-.add-button:hover {
-  background: var(--primary);
-}
-
-.empty-products {
-  grid-column: 1/-1;
-  padding: 35px;
-  text-align: center;
-  color: var(--muted);
-  background: white;
-  border-radius: 12px;
-}
-
-/* CART */
-
-.cart-section {
-  margin-top: 45px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
-  scroll-margin-top: 90px;
-}
-
-.cart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.cart-header h2 {
-  font-size: 21px;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  padding: 14px 0;
-}
-
-.cart-item h4 {
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-
-.cart-item p {
-  color: var(--primary);
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.quantity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.quantity button {
-  border: 1px solid var(--border);
-  background: white;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-}
-
-.cart-empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 25px 0;
-}
-
-.cart-total {
-  display: flex;
-  justify-content: space-between;
-  padding: 20px 0;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.checkout-button {
-  width: 100%;
-  border: none;
-  background: var(--green);
-  color: white;
-  padding: 15px;
-  border-radius: 9px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.checkout-button:hover {
-  background: #15803d;
-}
-
-.checkout-button:disabled {
-  background: #a1a1aa;
-  cursor: not-allowed;
-}
-
-.note {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 35px 15px;
-  margin-top: 35px;
-  background: white;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 800px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media(max-width: 550px) {
-  .container {
-    padding: 18px 14px;
-  }
-
-  .navbar {
-    padding: 14px;
-  }
-
-  .hero {
-    padding: 24px 20px;
-  }
-
-  .hero-icon {
-    font-size: 55px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .product-image {
-    height: 115px;
-    font-size: 42px;
-  }
-
-  .product-info {
-    padding: 11px;
-  }
-
-  .product-info h3 {
-    font-size: 14px;
-  }
-
-  .price {
-    font-size: 17px;
-  }
-
-  .cart-section {
-    padding: 15px;
-    
-/* LIVE ORDER NOTIFICATION */
-
-
-<style>
-#orderTicker {
-  width: 100%;
-  height: 42px;
-  overflow: hidden;
-  background: #18181b;
-  color: white;
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 9999;
-}
-
-#orderTicker .live-label {
-  background: #ec4899;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  font-size: 11px;
-  font-weight: bold;
-  flex-shrink: 0;
-  z-index: 2;
-}
-
-#orderTicker .ticker-track {
-  display: flex;
-  width: max-content;
-  animation: tickerMove 28s linear infinite;
-}
-
-#orderTicker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-#orderTicker .ticker-content {
-  display: flex;
-  align-items: center;
-  gap: 45px;
-  padding-left: 45px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-#orderTicker .ticker-content span {
-  color: white;
-}
-
-#orderTicker .ticker-content b {
-  color: #f9a8d4;
-}
-
-@keyframes tickerMove {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-</style>
-
-<div id="orderTicker">
-  <div class="live-label">● LIVE ORDER</div>
-
-  <div class="ticker-track">
-    <div class="ticker-content" id="tickerContent"></div>
-    <div class="ticker-content" id="tickerDuplicate"
-         aria-hidden="true"></div>
-  </div>
-</div>
-
-<script>
-(function() {
-
-  const orders = [
-    ["udhxxx", "1.800", "35.000"],
-    ["alnxxx", "2.200", "45.000"],
-    ["rblxxx", "2.700", "50.000"],
-    ["naxxxx", "3.200", "60.000"],
-    ["kyuxxx", "3.700", "70.000"],
-    ["zenxxx", "4.200", "80.000"],
-    ["vixxxx", "5.500", "100.000"]
-  ];
-
-  const content = document.getElementById("tickerContent");
-  const duplicate = document.getElementById("tickerDuplicate");
-
-  const html = orders.map(order => `
-    <span>
-      🎮 <b>${order[0]}</b> membeli
-      ${order[1]} Robux — <b>Rp${order[2]}</b>
-      <span style="color:#ec4899"> ● </span>
-    </span>
-  `).join("");
-
-  content.innerHTML = html;
-  duplicate.innerHTML = html;
-
-})();
-</script>
-
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ec4899;--light:#f9a8d4;--dark:#111116;--card:#1c1c24}
+body{font-family:Arial,sans-serif;background:var(--dark);color:white}
+header{background:#18181f;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30;border-bottom:1px solid #30303a}
+.logo{font-size:22px;font-weight:900;color:var(--pink);letter-spacing:1px}
+button{cursor:pointer}
+.cart-button{background:var(--pink);color:white;border:0;padding:10px 17px;border-radius:9px;font-weight:bold}
+
+#orderTicker{height:42px;overflow:hidden;background:#18181f;display:flex;align-items:center;border-bottom:1px solid #30303a}
+.live-label{background:var(--pink);height:100%;display:flex;align-items:center;padding:0 14px;font-size:11px;font-weight:bold;flex-shrink:0;z-index:2}
+.ticker-track{display:flex;width:max-content;flex-shrink:0;animation:tickerMove 35s linear infinite}
+.ticker-content{display:flex;align-items:center;gap:45px;padding-left:45px;white-space:nowrap;font-size:12px}
+.ticker-content b{color:var(--light)}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#orderTicker:hover .ticker-track{animation-play-state:paused}
+
+.hero{padding:55px 6%;text-align:center;background:radial-gradient(ellipse at top,#55213f 0%,#211522 45%,#111116 100%)}
+.hero h1{font-size:clamp(27px,5vw,43px);margin-bottom:13px}
+.hero h1 span{color:var(--light)}
+.hero p{color:#d4d4d8;font-size:14px;line-height:1.7}
+.container{max-width:1150px;margin:auto;padding:30px 6%}
+.section-title{font-size:22px;margin-bottom:18px}
+.search-box{width:100%;padding:13px 15px;background:#20202a;border:1px solid #383844;color:white;border-radius:10px;outline:none;margin-bottom:17px}
+.search-box:focus{border-color:var(--pink)}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.category-btn{padding:9px 15px;border-radius:20px;border:1px solid #41414c;background:#20202a;color:white;font-size:12px}
+.category-btn.active{background:var(--pink);border-color:var(--pink)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product-card{background:var(--card);border:1px solid #30303a;border-radius:13px;overflow:hidden;transition:.2s}
+.product-card:hover{transform:translateY(-4px);border-color:var(--pink)}
+.product-image{height:125px;background:linear-gradient(135deg,#39213c,#20202a);display:flex;justify-content:center;align-items:center;font-size:43px}
+.product-info{padding:15px}
+.product-info h3{font-size:15px;margin-bottom:8px}
+.product-info p{font-size:12px;color:#a1a1aa;margin-bottom:13px}
+.product-price{color:var(--light);font-size:17px;font-weight:bold;margin-bottom:13px}
+.add-button{width:100%;border:0;border-radius:8px;background:var(--pink);color:white;padding:10px;font-size:12px;font-weight:bold}
+
+.cart-section,.checkout-section{margin-top:35px;background:var(--card);border:1px solid #30303a;border-radius:13px;padding:22px}
+.cart-section h2,.checkout-section h2{margin-bottom:20px;font-size:21px}
+.cart-empty{color:#a1a1aa;font-size:13px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #383844}
+.cart-item-info{flex:1}
+.cart-item-info strong{font-size:14px}
+.cart-item-info small{display:block;color:#a1a1aa;margin-top:5px}
+.quantity-control{display:flex;align-items:center;gap:10px}
+.quantity-control button{width:27px;height:27px;border:0;border-radius:6px;background:#383844;color:white}
+.remove-button{color:#f87171!important;background:transparent!important;font-size:17px}
+.cart-total{display:flex;justify-content:space-between;margin-top:20px;font-size:18px;font-weight:bold}
+.primary-button{width:100%;border:0;border-radius:9px;padding:14px;margin-top:20px;font-weight:bold;background:var(--pink);color:white}
+.primary-button:disabled{opacity:.5;cursor:not-allowed}
+
+.checkout-section{display:none}
+.checkout-section.show{display:block}
+.form-group{margin-bottom:17px}
+.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+.form-group input{width:100%;padding:13px;background:#111116;border:1px solid #41414c;border-radius:9px;color:white;outline:none}
+.form-group input:focus{border-color:var(--pink)}
+.payment-option{display:flex;align-items:center;gap:13px;background:#17171e;border:1px solid #41414c;border-radius:12px;padding:16px;margin-bottom:12px;cursor:pointer}
+.payment-option:has(input:checked){border:2px solid var(--pink);background:#281a29}
+.payment-option input{accent-color:var(--pink);width:18px;height:18px}
+.payment-icon{font-size:27px}
+.payment-option strong{display:block;margin-bottom:5px}
+.payment-option small{color:#a1a1aa;line-height:1.5}
+.payment-detail{display:none;margin-top:20px;padding:17px;background:#17171e;border:1px solid #383844;border-radius:12px;text-align:center}
+.payment-detail.show{display:block}
+.qris-image{width:100%;max-width:300px;background:white;padding:10px;border-radius:10px;margin:15px auto;display:block}
+.qris-note{font-size:13px;color:#d4d4d8;line-height:1.7;margin:12px 0}
+.paid-button{width:100%;padding:14px;background:#22c55e;color:white;border:0;border-radius:9px;font-weight:bold;margin-top:10px}
+.paid-button:hover{background:#16a34a}
+.back-button{width:100%;padding:12px;background:#383844;color:white;border:0;border-radius:9px;margin-top:10px}
+.order-summary{background:#111116;border-radius:10px;padding:14px;margin:15px 0;text-align:left;font-size:13px;line-height:1.8}
+footer{margin-top:50px;padding:25px 6%;text-align:center;background:#18181f;color:#a1a1aa;font-size:12px;line-height:1.8}
+
+@media(max-width:850px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:550px){
+header{padding:14px 5%}.logo{font-size:18px}
+.hero{padding:42px 5%}.container{padding:25px 5%}
+.products{grid-template-columns:repeat(2,1fr);gap:11px}
+.product-image{height:105px}.product-info{padding:12px}
+.product-info h3{font-size:13px}.product-price{font-size:15px}
+.cart-section,.checkout-section{padding:15px}
+.cart-item{flex-wrap:wrap}
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header>
-  <div class="navbar">
-    <div class="logo">ROBUX<span>STORE.</span></div>
-
-    <button class="cart-button"
-      onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-      🛒 Keranjang (<span id="cart-count">0</span>)
-    </button>
-  </div>
+  <div class="logo">ROBUX STORE</div>
+  <button class="cart-button" onclick="scrollToCart()">
+    🛒 Keranjang (<span id="cartCount">0</span>)
+  </button>
 </header>
 
-<main class="container">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div>
-      <h1>Top Up Robux<br>Mudah & Praktis!</h1>
-      <p>
-        Dapatkan Robux favoritmu dengan mudah.
-        Pilih produk, masukkan ke keranjang,
-        dan pesan langsung melalui WhatsApp.
-      </p>
-    </div>
-    <div class="hero-icon">🎮</div>
-  </section>
-
-  <!-- SEARCH -->
-  <div class="search-box">
-    <input
-      type="text"
-      id="search"
-      placeholder="🔍 Cari produk Robux..."
-      oninput="renderProducts()">
-  </div>
-
-  <!-- CATEGORY -->
-  <div class="category-list" id="categories"></div>
-
-  <!-- PRODUCTS -->
-  <h2 class="section-title">Semua Produk</h2>
-
-  <div class="product-grid" id="products"></div>
-
-  <!-- CART -->
-  <section class="cart-section" id="cart">
-    <div class="cart-header">
-      <h2>Keranjang Belanja</h2>
-      <span id="cart-label">0 produk</span>
-    </div>
-
-    <div id="cart-items"></div>
-
-    <div class="cart-total">
-      <span>Total Pembayaran</span>
-      <span id="total">Rp0</span>
-    </div>
-
-    <button
-      class="checkout-button"
-      id="checkout"
-      onclick="checkoutWhatsApp()"
-      disabled>
-      <span>☏</span> Checkout via WhatsApp
-    </button>
-
-    <p class="note">
-      Pemesanan dan konfirmasi pembayaran dilakukan melalui WhatsApp.
-    </p>
-  </section>
-
-</main>
-
-<div class="order-notification" id="orderNotification">
-  <div class="order-icon">🎮</div>
-
-  <div class="order-details">
-    <strong>Aktivitas Simulasi</strong>
-    <p id="orderUsername">udhxxx membeli 1.800 Robux</p>
-    <p class="order-price" id="orderPrice">Rp35.000</p>
-    <div class="order-demo">Contoh notifikasi transaksi</div>
+<div id="orderTicker">
+  <div class="live-label">● LIVE ORDER</div>
+  <div class="ticker-track">
+    <div class="ticker-content" id="tickerContent"></div>
+    <div class="ticker-content" id="tickerDuplicate" aria-hidden="true"></div>
   </div>
 </div>
 
-<!-- FOOTER -->
+<section class="hero">
+  <h1>TOP UP <span>ROBUX</span></h1>
+  <p>Top up Robux dengan mudah, cepat, dan praktis.<br>Pilih paket favoritmu dan checkout sekarang!</p>
+</section>
+
+<main class="container">
+  <h2 class="section-title">Katalog Robux</h2>
+
+  <input type="text" class="search-box" id="searchInput"
+    placeholder="Cari paket Robux..." oninput="renderProducts()">
+
+  <div class="categories" id="categories"></div>
+  <div class="products" id="products"></div>
+
+  <section class="cart-section" id="cartSection">
+    <h2>🛒 Keranjang Belanja</h2>
+    <div id="cartItems">
+      <p class="cart-empty">Keranjang kamu masih kosong.</p>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rp0</span>
+    </div>
+    <button class="primary-button" onclick="openCheckout()">
+      LANJUTKAN CHECKOUT
+    </button>
+  </section>
+
+  <section class="checkout-section" id="checkoutSection">
+    <h2>📋 Data Pemesanan</h2>
+
+    <div class="form-group">
+      <label for="robloxUsername">Username Roblox</label>
+      <input id="robloxUsername" type="text" placeholder="Masukkan username Roblox">
+    </div>
+
+    <div class="form-group">
+      <label for="customerEmail">Email</label>
+      <input id="customerEmail" type="email" placeholder="Masukkan email aktif">
+    </div>
+
+    <h2 style="margin-top:25px">💳 Metode Pembayaran</h2>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="qris" onchange="selectPayment()">
+      <span class="payment-icon">▦</span>
+      <span>
+        <strong>QRIS</strong>
+        <small>Scan QR dengan e-wallet atau mobile banking, lalu unggah bukti pembayaran.</small>
+      </span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="whatsapp" onchange="selectPayment()">
+      <span class="payment-icon">🟢</span>
+      <span>
+        <strong>Chat di WhatsApp</strong>
+        <small>Admin akan mengirim instruksi pembayaran melalui WhatsApp.</small>
+      </span>
+    </label>
+
+    <div id="qrisDetail" class="payment-detail">
+      <h3>Scan QRIS untuk Membayar</h3>
+      <p class="qris-note">Silakan scan QRIS di bawah ini sesuai total pembayaran.</p>
+
+      <!-- GANTI NAMA FILE INI DENGAN GAMBAR QRIS TOKO -->
+      <img src="qris-store.png" class="qris-image"
+        alt="QRIS pembayaran toko"
+        onerror="this.style.display='none';document.getElementById('qrisMissing').style.display='block'">
+
+      <p id="qrisMissing" style="display:none;color:#fca5a5;font-size:13px">
+        Gambar QRIS belum ditemukan. Upload file qris-store.png ke repository GitHub.
+      </p>
+
+      <div class="order-summary" id="qrisSummary"></div>
+
+      <p class="qris-note">
+        Setelah melakukan pembayaran, klik tombol <b>SUDAH BAYAR</b>
+        untuk mengirim konfirmasi pesanan kepada admin.
+      </p>
+
+      <button class="paid-button" onclick="confirmPaid()">
+        ✓ SUDAH BAYAR
+      </button>
+    </div>
+
+    <div id="whatsappDetail" class="payment-detail">
+      <h3>Checkout via WhatsApp</h3>
+      <p class="qris-note">
+        Kamu akan diarahkan ke WhatsApp admin untuk melanjutkan pemesanan.
+      </p>
+      <div class="order-summary" id="waSummary"></div>
+      <button class="paid-button" onclick="sendWhatsAppOrder()">
+        CHAT ADMIN SEKARANG
+      </button>
+    </div>
+
+    <button class="back-button" onclick="backToCart()">
+      ← Kembali ke Keranjang
+    </button>
+  </section>
+</main>
+
 <footer>
-  <strong>ROBUX STORE.</strong><br>
-  Your Trusted Robux Store<br>
-  © <span id="year"></span> Robux Store. All rights reserved.
+  <strong>ROBUX STORE</strong><br>
+  Top Up Robux Aman, Mudah, dan Praktis.<br>
+  © 2026 Robux Store. All Rights Reserved.
 </footer>
 
 <script>
+const whatsappAdmin = "6281234567890";
 
-// ===================================
-// PENGATURAN TOKO
-// ===================================
-
-// GANTI DENGAN NOMOR WHATSAPP ADMIN
-// Format: 62 + nomor tanpa angka 0 di depan
-const WHATSAPP_ADMIN = "6281234567890";
-
-// NAMA TOKO
-const STORE_NAME = "ROBUX STORE";
-
-// ===================================
-// DATA PRODUK
-// EDIT PRODUK DAN HARGA DI BAGIAN INI
-// ===================================
-
-const productsData = [
-  {
-    id: 1,
-    name: "1800 Robux",
-    robux: 1800,
-    price: 35000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 2,
-    name: "2200 Robux",
-    robux: 2200,
-    price: 45000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 3,
-    name: "2700 Robux",
-    robux: 2700,
-    price: 50000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 4,
-    name: "3200 Robux",
-    robux: 3200,
-    price: 60000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 5,
-    name: "3700 Robux",
-    robux: 3700,
-    price: 70000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 6,
-    name: "4200 Robux",
-    robux: 4200,
-    price: 80000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 7,
-    name: "4300 Robux",
-    robux: 4300,
-    price: 90000,
-    category: "Robux",
-    image: "🎮"
-  },
-  {
-    id: 8,
-    name: "5500 Robux",
-    robux: 5500,
-    price: 100000,
-    category: "Robux",
-    image: "🎮"
-  }
+const products = [
+  {id:1,robux:1800,price:35000},
+  {id:2,robux:2200,price:45000},
+  {id:3,robux:2700,price:50000},
+  {id:4,robux:3200,price:60000},
+  {id:5,robux:3700,price:70000},
+  {id:6,robux:4200,price:80000},
+  {id:7,robux:4300,price:90000},
+  {id:8,robux:5500,price:100000}
 ];
 
-// ===================================
-// SISTEM KERANJANG
-// ===================================
+let cart=[];
+let activeCategory="all";
 
-let cart = JSON.parse(
-  localStorage.getItem("robuxCart") || "[]"
-);
-
-let activeCategory = "Semua";
-
-const formatRupiah = value =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0
-  }).format(value);
-
-// ===================================
-// KATEGORI
-// ===================================
-
-function renderCategories() {
-
-  const categories = [
-    "Semua",
-    ...new Set(productsData.map(p => p.category))
-  ];
-
-  document.getElementById("categories").innerHTML =
-    categories.map(category => `
-      <button
-        class="category-btn ${activeCategory === category ? "active" : ""}"
-        onclick="setCategory('${category}')">
-        ${category}
-      </button>
-    `).join("");
+function formatRupiah(n){
+  return "Rp"+n.toLocaleString("id-ID");
 }
 
-function setCategory(category) {
-  activeCategory = category;
+function renderCategories(){
+  document.getElementById("categories").innerHTML=`
+    <button class="category-btn ${activeCategory==="all"?"active":""}" onclick="setCategory('all')">Semua</button>
+    <button class="category-btn ${activeCategory==="low"?"active":""}" onclick="setCategory('low')">Di bawah 50K</button>
+    <button class="category-btn ${activeCategory==="high"?"active":""}" onclick="setCategory('high')">50K ke atas</button>
+  `;
+}
+
+function setCategory(c){
+  activeCategory=c;
   renderCategories();
   renderProducts();
 }
 
-// ===================================
-// KATALOG PRODUK
-// ===================================
-
-function renderProducts() {
-
-  const keyword = document
-    .getElementById("search")
-    .value.toLowerCase();
-
-  const filtered = productsData.filter(product => {
-
-    const matchesSearch =
-      product.name.toLowerCase().includes(keyword);
-
-    const matchesCategory =
-      activeCategory === "Semua" ||
-      product.category === activeCategory;
-
-    return matchesSearch && matchesCategory;
+function renderProducts(){
+  const search=document.getElementById("searchInput").value.toLowerCase();
+  const filtered=products.filter(p=>{
+    const matchSearch=p.robux.toString().includes(search)||
+      formatRupiah(p.price).toLowerCase().includes(search);
+    const matchCategory=activeCategory==="all"||
+      (activeCategory==="low"&&p.price<50000)||
+      (activeCategory==="high"&&p.price>=50000);
+    return matchSearch&&matchCategory;
   });
 
-  const container = document.getElementById("products");
+  document.getElementById("products").innerHTML=filtered.length?
+    filtered.map(p=>`
+      <div class="product-card">
+        <div class="product-image">🎮</div>
+        <div class="product-info">
+          <h3>${p.robux.toLocaleString("id-ID")} Robux</h3>
+          <p>Paket Robux</p>
+          <div class="product-price">${formatRupiah(p.price)}</div>
+          <button class="add-button" onclick="addToCart(${p.id})">+ Tambah ke Keranjang</button>
+        </div>
+      </div>
+    `).join(""):"<p>Produk tidak ditemukan.</p>";
+}
 
-  if (!filtered.length) {
-    container.innerHTML =
-      `<div class="empty-products">
-        Produk tidak ditemukan.
-      </div>`;
+function addToCart(id){
+  const item=cart.find(i=>i.id===id);
+  if(item)item.quantity++;
+  else cart.push({id,quantity:1});
+  renderCart();
+}
+
+function changeQuantity(id,change){
+  const item=cart.find(i=>i.id===id);
+  if(!item)return;
+  item.quantity+=change;
+  if(item.quantity<=0)cart=cart.filter(i=>i.id!==id);
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(i=>i.id!==id);
+  renderCart();
+}
+
+function getTotal(){
+  return cart.reduce((sum,item)=>{
+    const p=products.find(p=>p.id===item.id);
+    return sum+p.price*item.quantity;
+  },0);
+}
+
+function renderCart(){
+  const count=cart.reduce((s,i)=>s+i.quantity,0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("cartTotal").textContent=formatRupiah(getTotal());
+
+  if(!cart.length){
+    document.getElementById("cartItems").innerHTML=
+      '<p class="cart-empty">Keranjang kamu masih kosong.</p>';
     return;
   }
 
-  container.innerHTML = filtered.map(product => `
-    <article class="product-card">
-
-      <div class="product-image">
-        ${product.image}
-      </div>
-
-      <div class="product-info">
-
-        <h3>${product.name}</h3>
-
-        <p>Top Up Robux</p>
-
-        <div class="price">
-          ${formatRupiah(product.price)}
+  document.getElementById("cartItems").innerHTML=cart.map(item=>{
+    const p=products.find(p=>p.id===item.id);
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${p.robux.toLocaleString("id-ID")} Robux</strong>
+          <small>${formatRupiah(p.price)} / paket</small>
         </div>
-
-        <button
-          class="add-button"
-          onclick="addToCart(${product.id})">
-          + Keranjang
-        </button>
-
-      </div>
-    </article>
-  `).join("");
-}
-
-// ===================================
-// TAMBAH PRODUK
-// ===================================
-
-function addToCart(id) {
-
-  const product = productsData.find(p => p.id === id);
-
-  const existing = cart.find(p => p.id === id);
-
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      id: product.id,
-      quantity: 1
-    });
-  }
-
-  saveCart();
-  renderCart();
-}
-
-// ===================================
-// UBAH JUMLAH PRODUK
-// ===================================
-
-function changeQuantity(id, change) {
-
-  const item = cart.find(p => p.id === id);
-
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(p => p.id !== id);
-  }
-
-  saveCart();
-  renderCart();
-}
-
-// ===================================
-// SIMPAN KERANJANG
-// ===================================
-
-function saveCart() {
-  localStorage.setItem(
-    "robuxCart",
-    JSON.stringify(cart)
-  );
-}
-
-// ===================================
-// TAMPILKAN KERANJANG
-// ===================================
-
-function renderCart() {
-
-  const container = document.getElementById("cart-items");
-
-  let total = 0;
-  let count = 0;
-
-  if (!cart.length) {
-
-    container.innerHTML = `
-      <div class="cart-empty">
-        🛒<br><br>
-        Keranjang kamu masih kosong.
+        <div class="quantity-control">
+          <button onclick="changeQuantity(${p.id},-1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${p.id},1)">+</button>
+          <button class="remove-button" onclick="removeFromCart(${p.id})">×</button>
+        </div>
       </div>
     `;
-
-  } else {
-
-    container.innerHTML = cart.map(item => {
-
-      const product = productsData.find(
-        p => p.id === item.id
-      );
-
-      if (!product) return "";
-
-      const subtotal = product.price * item.quantity;
-
-      total += subtotal;
-      count += item.quantity;
-
-      return `
-        <div class="cart-item">
-
-          <div>
-            <h4>${product.name}</h4>
-            <p>${formatRupiah(subtotal)}</p>
-          </div>
-
-          <div class="quantity">
-
-            <button
-              onclick="changeQuantity(${product.id}, -1)">
-              −
-            </button>
-
-            <span>${item.quantity}</span>
-
-            <button
-              onclick="changeQuantity(${product.id}, 1)">
-              +
-            </button>
-
-          </div>
-
-        </div>
-      `;
-
-    }).join("");
-  }
-
-  document.getElementById("total").textContent =
-    formatRupiah(total);
-
-  document.getElementById("cart-count").textContent =
-    count;
-
-  document.getElementById("cart-label").textContent =
-    count + " produk";
-
-  document.getElementById("checkout").disabled =
-    cart.length === 0;
+  }).join("");
 }
 
-// ===================================
-// CHECKOUT WHATSAPP
-// ===================================
+function scrollToCart(){
+  document.getElementById("cartSection").scrollIntoView({behavior:"smooth"});
+}
 
-function checkoutWhatsApp() {
-
-  if (!cart.length) {
-    alert("Keranjang masih kosong!");
+function openCheckout(){
+  if(!cart.length){
+    alert("Keranjang kamu masih kosong!");
     return;
   }
 
-  if (!/^62\d{8,15}$/.test(WHATSAPP_ADMIN)) {
-    alert("Nomor WhatsApp admin belum diatur!");
-    return;
+  document.getElementById("checkoutSection").classList.add("show");
+  document.getElementById("checkoutSection").scrollIntoView({behavior:"smooth"});
+  updateSummary();
+}
+
+function backToCart(){
+  document.getElementById("checkoutSection").classList.remove("show");
+  document.getElementById("cartSection").scrollIntoView({behavior:"smooth"});
+  document.querySelectorAll('input[name="payment"]').forEach(r=>r.checked=false);
+  selectPayment();
+}
+
+function getCustomer(){
+  const username=document.getElementById("robloxUsername").value.trim();
+  const email=document.getElementById("customerEmail").value.trim();
+
+  if(!username||!email){
+    alert("Mohon isi Username Roblox dan Email terlebih dahulu.");
+    return null;
   }
 
-  let total = 0;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    alert("Format email tidak valid.");
+    return null;
+  }
 
-  let message =
-    `Halo Admin ${STORE_NAME}! 👋\n\n` +
-    `Saya ingin melakukan pemesanan Robux.\n\n` +
-    `📦 DETAIL PESANAN\n`;
+  return {username,email};
+}
 
-  cart.forEach((item, index) => {
+function getOrderText(){
+  let text="*DETAIL PESANAN ROBUX*%0A";
+  text+="Username Roblox: "+encodeURIComponent(document.getElementById("robloxUsername").value.trim())+"%0A";
+  text+="Email: "+encodeURIComponent(document.getElementById("customerEmail").value.trim())+"%0A%0A";
 
-    const product = productsData.find(
-      p => p.id === item.id
-    );
-
-    if (!product) return;
-
-    const subtotal = product.price * item.quantity;
-
-    total += subtotal;
-
-    message +=
-      `\n${index + 1}. ${product.name}\n` +
-      `Jumlah: ${item.quantity}\n` +
-      `Harga: ${formatRupiah(product.price)}\n` +
-      `Subtotal: ${formatRupiah(subtotal)}\n`;
+  cart.forEach(item=>{
+    const p=products.find(p=>p.id===item.id);
+    text+=`- ${p.robux.toLocaleString("id-ID")} Robux x ${item.quantity} = ${formatRupiah(p.price*item.quantity)}%0A`;
   });
 
-  message +=
-    `\n----------------------\n` +
-    `TOTAL: ${formatRupiah(total)}\n` +
-    `----------------------\n\n` +
-    `Mohon informasi mengenai proses pembayaran dan pemesanan selanjutnya.\n\n` +
-    `Terima kasih!`;
-
-  const url =
-    "https://wa.me/" +
-    WHATSAPP_ADMIN +
-    "?text=" +
-    encodeURIComponent(message);
-
-  window.open(url, "_blank");
+  text+=`%0A*TOTAL: ${formatRupiah(getTotal())}*`;
+  return text;
 }
 
-// ===================================
-// INISIALISASI
-// ===================================
+function updateSummary(){
+  let summary="";
+  cart.forEach(item=>{
+    const p=products.find(p=>p.id===item.id);
+    summary+=`${p.robux.toLocaleString("id-ID")} Robux × ${item.quantity} — ${formatRupiah(p.price*item.quantity)}<br>`;
+  });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+  summary+=`<hr style="border-color:#383844;margin:10px 0">`;
+  summary+=`<strong>Total: ${formatRupiah(getTotal())}</strong>`;
+
+  document.getElementById("qrisSummary").innerHTML=summary;
+  document.getElementById("waSummary").innerHTML=summary;
+}
+
+function selectPayment(){
+  const selected=document.querySelector('input[name="payment"]:checked');
+  document.getElementById("qrisDetail").classList.toggle("show",selected?.value==="qris");
+  document.getElementById("whatsappDetail").classList.toggle("show",selected?.value==="whatsapp");
+}
+
+function sendWhatsAppOrder(){
+  const customer=getCustomer();
+  if(!customer)return;
+
+  const payment=document.querySelector('input[name="payment"]:checked');
+  if(!payment){
+    alert("Pilih metode pembayaran terlebih dahulu.");
+    return;
+  }
+
+  const message=getOrderText()+"%0A%0AMetode pembayaran: Chat WhatsApp%0ASaya ingin melanjutkan pemesanan.";
+  window.open(`https://wa.me/${whatsappAdmin}?text=${message}`,"_blank");
+}
+
+function confirmPaid(){
+  const customer=getCustomer();
+  if(!customer)return;
+
+  const message=getOrderText()+
+    "%0A%0AMetode pembayaran: QRIS"+
+    "%0AStatus: Sudah melakukan pembayaran"+
+    "%0A%0ASaya akan mengirimkan bukti pembayaran. Mohon konfirmasi pesanan saya.";
+
+  window.open(`https://wa.me/${whatsappAdmin}?text=${message}`,"_blank");
+}
+
+// DATA SIMULASI NOTIFIKASI
+const demoOrders=[
+  ["udhxxx","1.800","35.000"],
+  ["alnxxx","2.200","45.000"],
+  ["rblxxx","2.700","50.000"],
+  ["naxxxx","3.200","60.000"],
+  ["kyuxxx","3.700","70.000"],
+  ["zenxxx","4.200","80.000"],
+  ["vixxxx","5.500","100.000"]
+];
+
+const tickerHTML=demoOrders.map(o=>`
+  <span>🎮 <b>${o[0]}</b> membeli ${o[1]} Robux — <b>Rp${o[2]}</b> <span style="color:#ec4899">●</span></span>
+`).join("");
+
+document.getElementById("tickerContent").innerHTML=tickerHTML;
+document.getElementById("tickerDuplicate").innerHTML=tickerHTML;
 
 renderCategories();
 renderProducts();
 renderCart();
-
-  
-// ===================================
-// SIMULASI LIVE ORDER NOTIFICATION
-// ===================================
-
-const demoOrders = [
-  {
-    username: "udhxxx",
-    robux: 1800,
-    price: 35000
-  },
-  {
-    username: "alnxxx",
-    robux: 2200,
-    price: 45000
-  },
-  {
-    username: "rblxxx",
-    robux: 2700,
-    price: 50000
-  },
-  {
-    username: "naxxxx",
-    robux: 3200,
-    price: 60000
-  },
-  {
-    username: "kyuxxx",
-    robux: 3700,
-    price: 70000
-  },
-  {
-    username: "zenxxx",
-    robux: 4200,
-    price: 80000
-  },
-  {
-    username: "vixxxx",
-    robux: 5500,
-    price: 100000
-  }
-];
-
-let orderIndex = 0;
-
-function showDemoOrder() {
-
-  const notification =
-    document.getElementById("orderNotification");
-
-  const username =
-    document.getElementById("orderUsername");
-
-  const price =
-    document.getElementById("orderPrice");
-
-  const order = demoOrders[
-    orderIndex % demoOrders.length
-  ];
-
-  username.textContent =
-    `${order.username} membeli ${order.robux.toLocaleString("id-ID")} Robux`;
-
-  price.textContent =
-    formatRupiah(order.price);
-
-  notification.classList.add("show");
-
-  orderIndex++;
-
-  setTimeout(() => {
-    notification.classList.remove("show");
-  }, 4500);
-}
-
-// Notifikasi pertama setelah 3 detik
-setTimeout(() => {
-  showDemoOrder();
-
-  // Muncul kembali setiap 12 detik
-  setInterval(showDemoOrder, 12000);
-
-}, 3000);
-  
 </script>
 
 </body>
