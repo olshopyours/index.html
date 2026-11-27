@@ -553,6 +553,17 @@ footer {
 
 </main>
 
+<div class="order-notification" id="orderNotification">
+  <div class="order-icon">🎮</div>
+
+  <div class="order-details">
+    <strong>Aktivitas Simulasi</strong>
+    <p id="orderUsername">udhxxx membeli 1.800 Robux</p>
+    <p class="order-price" id="orderPrice">Rp35.000</p>
+    <div class="order-demo">Contoh notifikasi transaksi</div>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <strong>ROBUX STORE.</strong><br>
@@ -950,6 +961,90 @@ renderCategories();
 renderProducts();
 renderCart();
 
+  
+// ===================================
+// SIMULASI LIVE ORDER NOTIFICATION
+// ===================================
+
+const demoOrders = [
+  {
+    username: "udhxxx",
+    robux: 1800,
+    price: 35000
+  },
+  {
+    username: "alnxxx",
+    robux: 2200,
+    price: 45000
+  },
+  {
+    username: "rblxxx",
+    robux: 2700,
+    price: 50000
+  },
+  {
+    username: "naxxxx",
+    robux: 3200,
+    price: 60000
+  },
+  {
+    username: "kyuxxx",
+    robux: 3700,
+    price: 70000
+  },
+  {
+    username: "zenxxx",
+    robux: 4200,
+    price: 80000
+  },
+  {
+    username: "vixxxx",
+    robux: 5500,
+    price: 100000
+  }
+];
+
+let orderIndex = 0;
+
+function showDemoOrder() {
+
+  const notification =
+    document.getElementById("orderNotification");
+
+  const username =
+    document.getElementById("orderUsername");
+
+  const price =
+    document.getElementById("orderPrice");
+
+  const order = demoOrders[
+    orderIndex % demoOrders.length
+  ];
+
+  username.textContent =
+    `${order.username} membeli ${order.robux.toLocaleString("id-ID")} Robux`;
+
+  price.textContent =
+    formatRupiah(order.price);
+
+  notification.classList.add("show");
+
+  orderIndex++;
+
+  setTimeout(() => {
+    notification.classList.remove("show");
+  }, 4500);
+}
+
+// Notifikasi pertama setelah 3 detik
+setTimeout(() => {
+  showDemoOrder();
+
+  // Muncul kembali setiap 12 detik
+  setInterval(showDemoOrder, 12000);
+
+}, 3000);
+  
 </script>
 
 </body>
