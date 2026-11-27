@@ -1,4 +1,4 @@
-
+p
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -402,77 +402,109 @@ footer {
     
 /* LIVE ORDER NOTIFICATION */
 
-.order-notification {
-  position: fixed;
-  bottom: 22px;
-  left: 20px;
-  width: 310px;
-  max-width: calc(100% - 40px);
-  background: white;
-  border: 1px solid #eeeeef;
-  border-radius: 13px;
-  padding: 14px;
-  box-shadow: 0 8px 35px rgba(0,0,0,.12);
-  z-index: 999;
+
+<style>
+#orderTicker {
+  width: 100%;
+  height: 42px;
+  overflow: hidden;
+  background: #18181b;
+  color: white;
   display: flex;
   align-items: center;
-  gap: 12px;
-  opacity: 0;
-  transform: translateY(20px);
-  pointer-events: none;
-  transition: .4s ease;
+  position: relative;
+  z-index: 9999;
 }
 
-.order-notification.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.order-icon {
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
-  background: #fce7f3;
-  border-radius: 10px;
+#orderTicker .live-label {
+  background: #ec4899;
+  height: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 23px;
-}
-
-.order-details {
-  flex: 1;
-}
-
-.order-details strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.order-details p {
-  color: #71717a;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.order-price {
-  color: #ec4899 !important;
+  padding: 0 14px;
+  font-size: 11px;
   font-weight: bold;
-  font-size: 14px !important;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
-.order-demo {
-  font-size: 10px;
-  color: #a1a1aa;
-  margin-top: 4px;
+#orderTicker .ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 28s linear infinite;
 }
 
-@media(max-width:480px) {
-  .order-notification {
-    left: 12px;
-    bottom: 15px;
-    max-width: calc(100% - 24px);
+#orderTicker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+#orderTicker .ticker-content {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  padding-left: 45px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+#orderTicker .ticker-content span {
+  color: white;
+}
+
+#orderTicker .ticker-content b {
+  color: #f9a8d4;
+}
+
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+<div id="orderTicker">
+  <div class="live-label">● LIVE ORDER</div>
+
+  <div class="ticker-track">
+    <div class="ticker-content" id="tickerContent"></div>
+    <div class="ticker-content" id="tickerDuplicate"
+         aria-hidden="true"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+
+  const orders = [
+    ["udhxxx", "1.800", "35.000"],
+    ["alnxxx", "2.200", "45.000"],
+    ["rblxxx", "2.700", "50.000"],
+    ["naxxxx", "3.200", "60.000"],
+    ["kyuxxx", "3.700", "70.000"],
+    ["zenxxx", "4.200", "80.000"],
+    ["vixxxx", "5.500", "100.000"]
+  ];
+
+  const content = document.getElementById("tickerContent");
+  const duplicate = document.getElementById("tickerDuplicate");
+
+  const html = orders.map(order => `
+    <span>
+      🎮 <b>${order[0]}</b> membeli
+      ${order[1]} Robux — <b>Rp${order[2]}</b>
+      <span style="color:#ec4899"> ● </span>
+    </span>
+  `).join("");
+
+  content.innerHTML = html;
+  duplicate.innerHTML = html;
+
+})();
+</script>
+
   }
 }
 </style>
